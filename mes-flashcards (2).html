@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="fr" data-readonly=""><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#6c4cf1">
+<title>Mes flashcards</title>
+<style>
+:root{--bg:#f3f1ff;--surface:#fff;--text:#201a3a;--muted:#6f6a8c;--accent:#6c4cf1;--accent2:#ff5d8f;--accent-text:#fff;--border:#e1dcf7;--danger:#e03150;--ok:#12b886;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#14112a;--surface:#201b3d;--text:#f1eeff;--muted:#a49fc7;--accent:#9378ff;--accent2:#ff7aa5;--accent-text:#10092e;--border:#35305e;--danger:#ff8095;--ok:#38d9a9;color-scheme:dark}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5;-webkit-text-size-adjust:100%}
+header{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;padding:calc(env(safe-area-inset-top,0px) + 18px) 16px 40px;text-align:center}
+header h1{margin:0;font-size:1.6rem}
+header p{margin:4px 0 0;opacity:.9;font-size:.9rem}
+main{max-width:720px;margin:-24px auto 0;padding:0 14px calc(100px + env(safe-area-inset-bottom,0px))}
+.tabs{display:flex;gap:6px;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:6px;margin-bottom:16px;box-shadow:0 6px 20px rgba(108,76,241,.15)}
+.tab{flex:1;min-height:46px;padding:8px;border:0;background:transparent;color:var(--muted);border-radius:11px;font:inherit;font-weight:600;cursor:pointer}
+.tab.on{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff}
+.panel{display:none}.panel.on{display:block}
+.box{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:16px;margin-bottom:16px}
+label{display:block;font-size:.85rem;font-weight:600;color:var(--accent);margin:0 0 4px}
+input,textarea{width:100%;padding:12px;border:2px solid var(--border);border-radius:12px;background:var(--bg);color:var(--text);font:inherit;font-size:16px;margin-bottom:12px;outline:none}
+input:focus,textarea:focus{border-color:var(--accent)}
+textarea{min-height:90px;resize:vertical}
+button.btn{min-height:46px;padding:10px 16px;border:2px solid var(--border);background:var(--surface);color:var(--text);border-radius:12px;font:inherit;font-weight:600;cursor:pointer}
+button.btn:active{transform:scale(.97)}
+button.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-color:transparent}
+button:disabled{opacity:.35;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.item{display:flex;gap:10px;align-items:flex-start;padding:12px 0 12px 12px;border-top:1px solid var(--border);border-left:4px solid var(--accent)}
+.item:nth-child(3n+2){border-left-color:var(--accent2)}
+.item:nth-child(3n){border-left-color:var(--ok)}
+.item:first-child{border-top:0}
+.item div{flex:1;min-width:0;overflow-wrap:anywhere}
+.item small{color:var(--muted);display:block;white-space:pre-wrap;overflow-wrap:anywhere}
+.acts{display:flex;flex-direction:column;align-items:flex-end}
+.link{background:none;border:0;color:var(--accent);cursor:pointer;font:inherit;font-weight:600;padding:6px}
+.link.del{color:var(--danger)}
+.empty{color:var(--muted);text-align:center;padding:24px 0}
+.scene{perspective:1200px;margin-bottom:12px}
+.card{position:relative;height:min(62vh,340px);min-height:240px;transform-style:preserve-3d;transition:transform .5s;cursor:pointer}
+.card.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;text-align:left;padding:40px 24px 24px;border-radius:22px;overflow:auto;overflow-wrap:anywhere;color:#fff;box-shadow:0 12px 30px rgba(108,76,241,.3)}
+.face.f{background:linear-gradient(145deg,#6c4cf1,#3d8bfd)}
+.face.back{background:linear-gradient(145deg,#ff5d8f,#ff9a3c);transform:rotateY(180deg)}
+.face .tag{position:absolute;top:14px;left:18px;font-size:.72rem;opacity:.85;text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.face>div{margin:auto 0;width:100%;max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere}
+.front{font-size:clamp(1.5rem,7vw,2.2rem);font-weight:700;text-align:center}
+#fd{font-size:clamp(1.05rem,4.5vw,1.3rem)}
+.hint{text-align:center;color:var(--muted);font-size:.85rem;margin:0 0 14px}
+.nav{display:flex;justify-content:center;align-items:center;gap:10px}
+.nav .btn{flex:1;max-width:200px}
+.count{min-width:64px;text-align:center;color:var(--muted);font-weight:700}
+.tools h2{font-size:1rem;margin:0 0 10px}
+.note{font-size:.8rem;color:var(--muted);margin:10px 0 0}
+.inline{display:flex;gap:8px;align-items:stretch}
+.inline input{margin:0;flex:1;min-width:0}
+.inline .btn{flex:none}
+select{width:100%;padding:12px;border:2px solid var(--border);border-radius:12px;background:var(--bg);color:var(--text);font:inherit;font-size:16px;margin-bottom:12px;outline:none}
+select:focus{border-color:var(--accent)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+#chipsFilter{flex-wrap:nowrap;overflow-x:auto;margin:0 0 14px;padding:2px 2px 8px;-webkit-overflow-scrolling:touch}
+.chip{flex:none;display:inline-flex;align-items:center;gap:4px;padding:8px 14px;border-radius:999px;border:2px solid var(--border);background:var(--surface);color:var(--text);font:inherit;font-size:.9rem;font-weight:600;cursor:pointer}
+.chip.on{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-color:transparent}
+.chip .n{opacity:.7;font-weight:500}
+.chip.tagc{cursor:default;border-color:var(--accent);padding-right:8px}
+.chip .x{background:none;border:0;color:var(--danger);font-size:1.2rem;line-height:1;cursor:pointer;padding:0 4px}
+.badge{display:inline-block;font-size:.72rem;font-weight:700;color:var(--accent);background:var(--bg);border:1px solid var(--border);border-radius:999px;padding:1px 10px;margin-bottom:4px}
+html[data-readonly] .tab[data-tab="create"],html[data-readonly] #create,html[data-readonly] .tools{display:none!important}
+.qhead{display:flex;justify-content:space-between;gap:8px;font-weight:700;margin-bottom:8px}
+.qbar{height:8px;background:var(--border);border-radius:99px;overflow:hidden;margin-bottom:14px}
+.qbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .3s}
+.banner{background:var(--surface);border:2px solid var(--accent2);border-radius:14px;padding:10px 14px;margin-bottom:12px;font-weight:600;color:var(--accent2)}
+.qcard{background:linear-gradient(145deg,#6c4cf1,#3d8bfd);color:#fff;border-radius:20px;padding:26px 22px 22px;text-align:center;margin-bottom:14px;box-shadow:0 12px 30px rgba(108,76,241,.3)}
+.qtag{font-size:.75rem;opacity:.85;text-transform:uppercase;letter-spacing:.08em;font-weight:700;margin-bottom:8px}
+.qcard.isdef{text-align:left}
+#qword.long{font-size:1.1rem;font-weight:600}
+#qword{font-size:clamp(1.5rem,7vw,2.1rem);font-weight:700;white-space:pre-wrap;overflow-wrap:anywhere}
+.opt{display:flex;gap:10px;width:100%;text-align:left;padding:14px;margin-bottom:10px;border:2px solid var(--border);background:var(--surface);color:var(--text);border-radius:14px;font:inherit;cursor:pointer;white-space:pre-wrap;overflow-wrap:anywhere}
+.opt .k{flex:none;width:24px;height:24px;border-radius:50%;background:var(--bg);color:var(--accent);font-size:.8rem;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.opt:active{transform:scale(.98)}
+.opt:disabled{opacity:.6;color:var(--text)}
+.opt.good{opacity:1;border-color:var(--ok);background:rgba(18,184,136,.16)}
+.opt.bad{opacity:1;border-color:var(--danger);background:rgba(224,49,80,.16)}
+.feed{font-weight:700;margin:4px 0 12px}
+.ans{background:var(--surface);border:2px solid var(--border);border-left:5px solid var(--ok);border-radius:14px;padding:14px;margin-bottom:12px}
+.atag{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:700;margin-bottom:6px}
+#qatext{font-size:1.4rem;font-weight:700;text-align:center;white-space:pre-wrap;overflow-wrap:anywhere}
+#qatext.isdef{font-size:1.05rem;font-weight:500;text-align:left}
+.row2{display:flex;gap:10px}.row2 .btn{flex:1}
+.feed.okc{color:var(--ok)}.feed.koc{color:var(--danger)}
+.big{font-size:3.4rem;font-weight:800;text-align:center;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.verdict{text-align:center;font-weight:700;font-size:1.1rem;margin:0 0 12px}
+.miss{border-left:4px solid var(--danger);padding:6px 0 6px 10px;margin-top:10px}
+.miss small{display:block;color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere}
+@media (max-width:600px){
+  .tabs{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));margin:0;z-index:20}
+  .row .btn{flex:1 1 100%}
+  #add,#cancel{flex:1 1 100%}
+  .nav .btn{max-width:none}
+  #shuffle,#reset,#flipBtn{flex:1}
+  .hint{font-size:.78rem}
+}
+</style>
+</head>
+<body>
+<header><h1>📚 Mes flashcards</h1><p>Crée, révise, retiens.</p></header>
+<main>
+  <div class="tabs">
+    <button class="tab on" data-tab="create">✏️ Créer</button>
+    <button class="tab" data-tab="review">👁️ Aperçu</button>
+    <button class="tab" data-tab="quiz">🎯 Quiz</button>
+  </div>
+
+  <section id="create" class="panel on">
+    <div class="box">
+      <label for="cname">Nouvelle classe</label>
+      <div class="inline">
+        <input id="cname" placeholder="Ex : Anglais, Histoire…" maxlength="30" autocomplete="off">
+        <button class="btn primary" id="addClass" type="button">Créer</button>
+      </div>
+      <div class="chips" id="chipsEdit"><span class="chip tagc"><span>les docs </span><span class="n">(10)</span><button class="x" type="button" aria-label="Supprimer la classe les docs">×</button></span></div>
+      <p class="note">La classe « Tout » existe toujours : elle affiche toutes les cartes en révision.</p>
+    </div>
+    <div class="box">
+      <label for="csel">Classe de la carte</label>
+      <select id="csel"><option value="">— Aucune classe —</option><option value="les docs">les docs</option></select>
+      <label for="word">Mot</label>
+      <input id="word" placeholder="Ex : Photosynthèse" autocomplete="off">
+      <label for="def">Définition</label>
+      <textarea id="def" placeholder="Ex : Processus par lequel les plantes transforment la lumière en énergie…"></textarea>
+      <div class="row">
+        <button class="btn primary" id="add">Ajouter la carte</button>
+        <button class="btn" id="cancel" hidden="">Annuler la modification</button>
+      </div>
+      <p class="note">Astuce : Ctrl + Entrée dans la définition pour ajouter rapidement.</p>
+    </div>
+    <div class="box">
+      <strong id="total">10 cartes</strong>
+      <div id="list"><div class="item"><div><span class="badge">les docs</span><strong style="display: block;">D.T.</strong><small>Demande de Travaux,
+- Déclaration : consulte le guichet unique puis on envoie la D.T. au exploitant
+- CERFA signé
+- Extrait de localisation de l'entreprise
+-Délais : 9 jours (dématérialiser) / 15 jours (papier) + 15 jours (rdv in situ)
+-Validité : 3 mois</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">les docs</span><strong style="display: block;">A.E.</strong><small>Acte d'engagement.
+formalise l'engagement du candidat à éxecuter les prestation décrite dans le marché présent dans la DCE signé en fin d'ACT pour notifier le marché.</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">les docs</span><strong style="display: block;">D.C.E.</strong><small>Dossier de Consultation de Entreprise :
+Rassemble toutes les pièces administrative technique et financières nécéssaires aux candidats pour publier leur offre et répondre à l'appel d'offre. 
+Phase de consultation : contient RC, AE, CCAP, CCTP, BPU, DQE, BPGF, plans PGCSPS, études G2...
+Base de mise en convenance.</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">les docs</span><strong style="display: block;">B.P.U.</strong><small>Bordereaux des Prix Unitaire.
+Fait partie du DCE
+document des prx</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">les docs</span><strong style="display: block;">C.C.T.P.</strong><small>Cahier des Charges Techniques Particulières
+Rédigé par les économistes de la construction (fait partie de la DCE)</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">les docs</span><strong style="display: block;">C.C.A.G.</strong><small>Cahier des Clauses Administratives Générales
+contrat formalisé d'intervention des entreprises de travaux.</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">les docs</span><strong style="display: block;">C.C.A.P</strong><small>Cahier des Clauses Administrative Particulières
+Complète le C.C.A.G. en précisent les modalités spécifiques propore au ____ concerné.
+fait partie de la DCE</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">les docs</span><strong style="display: block;">D.P.G.F.</strong><small>Décomposition du Prix Global et Forfaitaire
+Crée par les économiste de la construction</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">les docs</span><strong style="display: block;">D.Q.E</strong><small>Détail Quantitatif Estimatif 
+liste de manière précise et chiffré les prestation ou fournitures attendues avec leurs quantités estimées.
+Base de calcul pour l'évaluation financière des offres.
+Outil de comparaison des proposition.</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">les docs</span><strong style="display: block;">R.C.</strong><small>Le règlement de la Consultations 
+Définit les régle de la consultation:
+- modalité de présentation des offres
+- critére de séléction
+- condition de déroulement de la procédure
+Fait partie du D.C.E. utilisé avant remise des offre et pendant l'analyses (ACT)</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div></div>
+    </div>
+  </section>
+
+  <section id="review" class="panel">
+    <div class="chips" id="chipsFilter"><button type="button" class="chip on">Tout <span class="n">(10)</span></button><button type="button" class="chip">les docs <span class="n">(10)</span></button></div>
+    <div id="empty" class="empty" hidden="">Aucune carte pour l’instant. Crée-en d’abord dans l’onglet « Créer ».</div>
+    <div id="player">
+      <div class="scene"><div class="card" id="card" tabindex="0" aria-label="Carte, cliquer pour retourner">
+        <div class="face f"><span class="tag" id="ftag">Mot · les docs</span><div class="front" id="fw">D.Q.E</div></div>
+        <div class="face back"><span class="tag">Définition</span><div id="fd">Détail Quantitatif Estimatif 
+liste de manière précise et chiffré les prestation ou fournitures attendues avec leurs quantités estimées.
+Base de calcul pour l'évaluation financière des offres.
+Outil de comparaison des proposition.</div></div>
+      </div></div>
+      <p class="hint">Clic : voir la définition · puis clic gauche = carte suivante, clic droit = retourner · flèches ← → pour naviguer</p>
+      <div class="nav">
+        <button class="btn" id="prev">← Précédente</button>
+        <span class="count" id="count">9 / 10</span>
+        <button class="btn" id="next">Suivante →</button>
+      </div>
+      <div class="nav" style="margin-top:10px">
+        <button class="btn" id="flipBtn">↻ Retourner</button>
+        <button class="btn" id="shuffle">🔀 Mélanger</button>
+        <button class="btn" id="reset">↺ Ordre d’origine</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="quiz" class="panel">
+    <div id="qsetup" class="box">
+      <label>Niveau</label>
+      <div class="chips" id="qmodes" style="margin:0 0 6px"><button type="button" class="chip" data-m="qcm">🟢 Facile · QCM</button><button type="button" class="chip on" data-m="hard">🔴 Difficile · Sans choix</button></div>
+      <p class="note" id="qmdesc" style="margin:0 0 14px">Difficile : on te montre soit le mot, soit la définition, en alternance. Tu cherches la réponse de tête, tu l’affiches, puis tu dis si tu la savais.</p>
+      <label for="qsel">Sujet du quiz</label>
+      <select id="qsel"><option value="__all">Tout (10)</option><option value="les docs">les docs (10)</option><option value="__weak">🔁 Mes fautes (2)</option></select>
+      <p class="note" id="qinfo">10 questions tirées au hasard parmi 10 cartes. Tes fautes te seront reposées à la fin.</p>
+      <p class="note" id="qstats"></p>
+      <button class="btn primary" id="qstart" type="button" style="width:100%;margin-top:10px">Commencer le quiz</button>
+    </div>
+    <div id="qplay" hidden="">
+      <div class="qhead"><span id="qprog">Rattrapage · 1 restante</span><span id="qscore">Score : 3 / 5</span></div>
+      <div class="qbar"><i id="qfill" style="width: 100%;"></i></div>
+      <div class="banner" id="qbanner">🔁 Tour de rattrapage 1 : les cartes que tu as ratées te sont reposées.</div>
+      <div class="qcard" id="qcard"><div class="qtag" id="qtag">Quelle est la définition de…</div><div id="qword">B.P.U.</div></div>
+      <div id="qopts"><button class="opt" type="button" data-ok="0" disabled=""><span class="k">1</span>Rassemble toutes les pièces administrative technique et financières nécéssaires aux candidats pour publier leur offre et répondre à l'appel d'offre. 
+Phase de consultation : contient RC, AE, CCAP, CCTP, BPU, DQE, BPGF, plans PGCSPS, études G2...
+Base de mise en convenance.</button><button class="opt good" type="button" data-ok="1" disabled=""><span class="k">2</span>Fait partie du DCE
+document des prx</button><button class="opt" type="button" data-ok="0" disabled=""><span class="k">3</span>- Déclaration : consulte le guichet unique puis on envoie la D.T. au exploitant
+- CERFA signé
+- Extrait de localisation de l'entreprise
+-Délais : 9 jours (dématérialiser) / 15 jours (papier) + 15 jours (rdv in situ)
+-Validité : 3 mois</button><button class="opt" type="button" data-ok="0" disabled=""><span class="k">4</span>formalise l'engagement du candidat à éxecuter les prestation décrite dans le marché présent dans la DCE signé en fin d'ACT pour notifier le marché.</button></div>
+      <div id="qhard" hidden="">
+        <button class="btn primary" id="qshow" type="button" style="width:100%;margin-bottom:12px">Voir la réponse</button>
+        <div id="qans" hidden="">
+          <div class="ans"><div class="atag" id="qatag"></div><div id="qatext"></div></div>
+          <div class="row2"><button class="btn" id="qko" type="button">❌ Je ne savais pas</button><button class="btn primary" id="qok" type="button">✅ Je savais</button></div>
+        </div>
+      </div>
+      <div class="feed okc" id="qfeed">✅ Bonne réponse !</div>
+      <button class="btn primary" id="qnext" type="button" style="width:100%">Voir mon score →</button>
+      <div style="text-align:center;margin-top:8px"><button class="link" id="qquit" type="button">Abandonner</button></div>
+    </div>
+    <div id="qend" class="box" hidden=""><p class="note">Niveau facile · QCM</p><div class="big">3 / 5</div><p class="verdict">60 % · Pas mal, continue ! 💪</p><p class="note">Tu t’es trompé sur 2 cartes au premier essai. Elles t’ont été reposées (2 questions de rattrapage) jusqu’à être réussies.</p><strong>À revoir :</strong><div class="miss"><strong>A.E.</strong><small>formalise l'engagement du candidat à éxecuter les prestation décrite dans le marché présent dans la DCE signé en fin d'ACT pour notifier le marché.</small></div><div class="miss"><strong>B.P.U.</strong><small>Fait partie du DCE
+document des prx</small></div><button class="btn primary" type="button" style="width: 100%; margin-top: 14px;">Nouveau quiz</button></div>
+  </section>
+
+  <div class="box tools">
+    <h2>💾 Exporter / importer</h2>
+    <div class="row">
+      <button class="btn primary" id="exSite">Exporter le site (.html)</button>
+      <button class="btn" id="exJson">Exporter les cartes (.json)</button>
+      <button class="btn" id="imp">Importer des cartes (.json)</button>
+      <input type="file" id="file" accept=".json,application/json" hidden="">
+    </div>
+    <p class="note">« Exporter le site » télécharge une copie <strong>en lecture seule</strong> : elle contient tes cartes, mais on ne peut que les réviser (pas de création, modification ni suppression). Les classes sont conservées pour filtrer la révision. Garde cette page-ci pour continuer à modifier.</p>
+  </div>
+</main>
+
+<script id="seed" type="application/json">{"cards":[{"w":"D.T.","d":"Demande de Travaux,\n- Déclaration : consulte le guichet unique puis on envoie la D.T. au exploitant\n- CERFA signé\n- Extrait de localisation de l'entreprise\n-Délais : 9 jours (dématérialiser) / 15 jours (papier) + 15 jours (rdv in situ)\n-Validité : 3 mois","c":"les docs"},{"w":"A.E.","d":"Acte d'engagement.\nformalise l'engagement du candidat à éxecuter les prestation décrite dans le marché présent dans la DCE signé en fin d'ACT pour notifier le marché.","c":"les docs"},{"w":"D.C.E.","d":"Dossier de Consultation de Entreprise :\nRassemble toutes les pièces administrative technique et financières nécéssaires aux candidats pour publier leur offre et répondre à l'appel d'offre. \nPhase de consultation : contient RC, AE, CCAP, CCTP, BPU, DQE, BPGF, plans PGCSPS, études G2...\nBase de mise en convenance.","c":"les docs"},{"w":"B.P.U.","d":"Bordereaux des Prix Unitaire.\nFait partie du DCE\ndocument des prx","c":"les docs"},{"w":"C.C.T.P.","d":"Cahier des Charges Techniques Particulières\nRédigé par les économistes de la construction (fait partie de la DCE)","c":"les docs"},{"w":"C.C.A.G.","d":"Cahier des Clauses Administratives Générales\ncontrat formalisé d'intervention des entreprises de travaux.","c":"les docs"},{"w":"C.C.A.P","d":"Cahier des Clauses Administrative Particulières\nComplète le C.C.A.G. en précisent les modalités spécifiques propore au ____ concerné.\nfait partie de la DCE","c":"les docs"},{"w":"D.P.G.F.","d":"Décomposition du Prix Global et Forfaitaire\nCrée par les économiste de la construction","c":"les docs"},{"w":"D.Q.E","d":"Détail Quantitatif Estimatif \nliste de manière précise et chiffré les prestation ou fournitures attendues avec leurs quantités estimées.\nBase de calcul pour l'évaluation financière des offres.\nOutil de comparaison des proposition.","c":"les docs"},{"w":"R.C.","d":"Le règlement de la Consultations \nDéfinit les régle de la consultation:\n- modalité de présentation des offres\n- critére de séléction\n- condition de déroulement de la procédure\nFait partie du D.C.E. utilisé avant remise des offre et pendant l'analyses (ACT)","c":"les docs"}],"classes":["les docs"]}</script>
+<script>
+(function(){
+  var KEY="flashcards:v2", OLD="flashcards:v1";
+  var $=function(id){return document.getElementById(id)};
+  var RO=document.documentElement.hasAttribute("data-readonly");
+  var cards=[], classes=[], order=[], idx=0, editing=null, filter="__all";
+
+  function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+  function normalize(data){
+    var cs=[], cl=[];
+    if(Array.isArray(data)){cs=data}
+    else if(data&&typeof data==="object"){cs=Array.isArray(data.cards)?data.cards:[];cl=Array.isArray(data.classes)?data.classes:[]}
+    cs=cs.filter(function(c){return c&&typeof c.w==="string"&&typeof c.d==="string"})
+         .map(function(c){return {id:c.id||uid(),w:c.w,d:c.d,c:typeof c.c==="string"?c.c.trim():""}});
+    cl=cl.filter(function(x){return typeof x==="string"&&x.trim()}).map(function(x){return x.trim()});
+    return {cards:cs,classes:cl};
+  }
+  function syncClasses(){
+    cards.forEach(function(c){if(c.c&&classes.indexOf(c.c)<0)classes.push(c.c)});
+    classes=classes.filter(function(x,i){return classes.indexOf(x)===i});
+  }
+  function load(){
+    var seed={cards:[],classes:[]}, stored=null;
+    try{seed=normalize(JSON.parse($("seed").textContent))}catch(e){}
+    if(!RO){try{var raw=localStorage.getItem(KEY)||localStorage.getItem(OLD);if(raw)stored=normalize(JSON.parse(raw))}catch(e){}}
+    var use=(stored&&(stored.cards.length||stored.classes.length))?stored:seed;
+    cards=use.cards; classes=use.classes; syncClasses();
+  }
+  function save(){if(RO)return;try{localStorage.setItem(KEY,JSON.stringify({cards:cards,classes:classes}))}catch(e){}}
+  function count(name){return cards.filter(function(c){return c.c===name}).length}
+
+  /* onglets */
+  document.querySelectorAll(".tab").forEach(function(t){
+    t.onclick=function(){
+      document.querySelectorAll(".tab").forEach(function(x){x.classList.toggle("on",x===t)});
+      document.querySelectorAll(".panel").forEach(function(p){p.classList.toggle("on",p.id===t.dataset.tab)});
+      if(t.dataset.tab==="review"){resetOrder();renderChips();showCard()}
+      if(t.dataset.tab==="quiz"&&!quiz)renderQuizSetup();
+    };
+  });
+
+  /* classes */
+  function renderClassUI(){
+    var ce=$("chipsEdit"); ce.innerHTML="";
+    classes.forEach(function(name){
+      var ch=document.createElement("span"); ch.className="chip tagc";
+      var t=document.createElement("span"); t.textContent=name+" ";
+      var n=document.createElement("span"); n.className="n"; n.textContent="("+count(name)+")";
+      var x=document.createElement("button"); x.className="x"; x.type="button"; x.textContent="×"; x.setAttribute("aria-label","Supprimer la classe "+name);
+      x.onclick=function(){deleteClass(name)};
+      ch.appendChild(t); ch.appendChild(n); ch.appendChild(x); ce.appendChild(ch);
+    });
+    var sel=$("csel"), cur=sel.value; sel.innerHTML="";
+    var o0=document.createElement("option"); o0.value=""; o0.textContent="— Aucune classe —"; sel.appendChild(o0);
+    classes.forEach(function(name){var o=document.createElement("option");o.value=name;o.textContent=name;sel.appendChild(o)});
+    sel.value=classes.indexOf(cur)>=0?cur:"";
+  }
+  function addClass(){
+    var name=$("cname").value.trim();
+    if(!name)return;
+    var low=name.toLowerCase();
+    if(low==="tout"||low==="sans classe"){alert("Ce nom est réservé.");return}
+    var exists=classes.some(function(c){return c.toLowerCase()===low});
+    if(exists){alert("Cette classe existe déjà.");return}
+    classes.push(name); $("cname").value=""; save(); renderAll(); $("csel").value=name;
+  }
+  function deleteClass(name){
+    var n=count(name);
+    var msg="Supprimer la classe « "+name+" » ?"+(n?" Ses "+n+" carte(s) seront conservées sans classe.":"");
+    if(!confirm(msg))return;
+    classes=classes.filter(function(c){return c!==name});
+    cards.forEach(function(c){if(c.c===name)c.c=""});
+    if(filter===name)filter="__all";
+    save(); renderAll();
+  }
+  $("addClass").onclick=addClass;
+  $("cname").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();addClass()}});
+
+  /* cartes */
+  function renderList(){
+    var l=$("list"); l.innerHTML="";
+    $("total").textContent=cards.length+(cards.length>1?" cartes":" carte");
+    if(!cards.length){l.innerHTML='<div class="empty">Pas encore de carte.</div>';return}
+    cards.forEach(function(c){
+      var it=document.createElement("div"); it.className="item";
+      var d=document.createElement("div");
+      if(c.c){var bd=document.createElement("span");bd.className="badge";bd.textContent=c.c;d.appendChild(bd)}
+      var b=document.createElement("strong"); b.textContent=c.w; b.style.display="block";
+      var s=document.createElement("small"); s.textContent=c.d;
+      d.appendChild(b); d.appendChild(s);
+      var e=document.createElement("button"); e.className="link"; e.textContent="Modifier";
+      e.onclick=function(){editing=c.id;$("word").value=c.w;$("def").value=c.d;$("csel").value=c.c||"";$("add").textContent="Enregistrer";$("cancel").hidden=false;$("word").focus();window.scrollTo(0,0)};
+      var x=document.createElement("button"); x.className="link del"; x.textContent="Supprimer";
+      x.onclick=function(){cards=cards.filter(function(k){return k.id!==c.id});if(editing===c.id)stopEdit();save();renderAll()};
+      var a=document.createElement("div"); a.className="acts"; a.appendChild(e); a.appendChild(x);
+      it.appendChild(d); it.appendChild(a); l.appendChild(it);
+    });
+  }
+  function stopEdit(){editing=null;$("word").value="";$("def").value="";$("add").textContent="Ajouter la carte";$("cancel").hidden=true}
+  function addCard(){
+    var w=$("word").value.trim(), d=$("def").value.trim(), c=$("csel").value;
+    if(!w||!d){(w?$("def"):$("word")).focus();return}
+    if(editing){cards.forEach(function(k){if(k.id===editing){k.w=w;k.d=d;k.c=c}})}
+    else cards.push({id:uid(),w:w,d:d,c:c});
+    stopEdit(); save(); renderAll(); $("word").focus();
+  }
+  $("add").onclick=addCard;
+  $("cancel").onclick=stopEdit;
+  $("word").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();$("def").focus()}});
+  $("def").addEventListener("keydown",function(e){if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();addCard()}});
+
+  /* révision */
+  function matches(c){return filter==="__all"||(filter==="__none"?!c.c:c.c===filter)}
+  function resetOrder(){
+    order=[]; cards.forEach(function(c,i){if(matches(c))order.push(i)});
+    if(idx>=order.length)idx=0;
+  }
+  function renderChips(){
+    var box=$("chipsFilter"); box.innerHTML="";
+    var unclassed=cards.filter(function(c){return !c.c}).length;
+    if(filter!=="__all"&&filter!=="__none"&&classes.indexOf(filter)<0)filter="__all";
+    if(filter==="__none"&&!unclassed)filter="__all";
+    box.hidden=classes.length===0;
+    if(box.hidden)return;
+    function chip(label,n,val){
+      var b=document.createElement("button"); b.type="button"; b.className="chip"+(filter===val?" on":"");
+      b.textContent=label+" "; var s=document.createElement("span"); s.className="n"; s.textContent="("+n+")"; b.appendChild(s);
+      b.onclick=function(){filter=val;idx=0;resetOrder();renderChips();showCard()};
+      box.appendChild(b);
+    }
+    chip("Tout",cards.length,"__all");
+    classes.forEach(function(name){chip(name,count(name),name)});
+    if(unclassed)chip("Sans classe",unclassed,"__none");
+  }
+  function showCard(){
+    var has=order.length>0;
+    $("empty").hidden=has; $("player").hidden=!has;
+    if(!has){
+      $("empty").textContent=cards.length?"Aucune carte dans cette classe."
+        :(RO?"Aucune carte.":"Aucune carte pour l’instant. Crée-en d’abord dans l’onglet « Créer ».");
+      return;
+    }
+    var c=cards[order[idx]];
+    $("card").classList.remove("flip");
+    $("fw").textContent=c.w; $("fd").textContent=c.d;
+    $("ftag").textContent=c.c?"Mot · "+c.c:"Mot";
+    $("count").textContent=(idx+1)+" / "+order.length;
+    $("prev").disabled=idx===0; $("next").disabled=idx===order.length-1;
+  }
+  function renderAll(){renderClassUI();renderList();resetOrder();renderChips();showCard();renderQuizSetup()}
+  function go(n){if(n<0||n>=order.length)return;idx=n;showCard()}
+  function flip(){$("card").classList.toggle("flip")}
+  function isFlipped(){return $("card").classList.contains("flip")}
+  $("card").onclick=function(){
+    if(!isFlipped()){flip();return}
+    if(order.length>1){go(idx<order.length-1?idx+1:0)}else{flip()}
+  };
+  $("card").oncontextmenu=function(e){e.preventDefault();flip()};
+  $("flipBtn").onclick=flip;
+  $("prev").onclick=function(){go(idx-1)};
+  $("next").onclick=function(){go(idx+1)};
+  $("shuffle").onclick=function(){
+    for(var i=order.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=order[i];order[i]=order[j];order[j]=t}
+    idx=0;showCard();
+  };
+  $("reset").onclick=function(){idx=0;resetOrder();showCard()};
+  document.addEventListener("keydown",function(e){
+    if($("quiz").classList.contains("on")){
+      if(quiz&&quiz.mode==="qcm"&&!quiz.locked&&/^[1-4]$/.test(e.key)){var ob=$("qopts").children[+e.key-1];if(ob)ob.click()}
+      return;
+    }
+    if(!$("review").classList.contains("on"))return;
+    if(e.key==="ArrowRight")go(idx+1);
+    else if(e.key==="ArrowLeft")go(idx-1);
+    else if(e.key===" "){e.preventDefault();flip()}
+  });
+
+  /* export / import */
+  function download(name,text,type){
+    var blob=new Blob([text],{type:type});
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(blob); a.download=name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href)},1000);
+  }
+  function payload(){return {cards:cards.map(function(c){return {w:c.w,d:c.d,c:c.c}}),classes:classes}}
+  $("exJson").onclick=function(){download("flashcards.json",JSON.stringify(payload(),null,2),"application/json")};
+  $("exSite").onclick=function(){
+    var clone=document.documentElement.cloneNode(true);
+    clone.setAttribute("data-readonly","");
+    clone.querySelector("#seed").textContent=JSON.stringify(payload()).replace(/</g,"\\u003c");
+    download("mes-flashcards.html","<!DOCTYPE html>\n"+clone.outerHTML,"text/html");
+  };
+  $("imp").onclick=function(){$("file").click()};
+  $("file").onchange=function(){
+    var f=this.files[0]; if(!f)return;
+    var r=new FileReader();
+    r.onload=function(){
+      try{
+        var data=normalize(JSON.parse(r.result));
+        data.classes.forEach(function(x){if(classes.indexOf(x)<0)classes.push(x)});
+        data.cards.forEach(function(c){c.id=uid();cards.push(c)});
+        syncClasses(); save(); renderAll();
+      }catch(e){alert("Fichier invalide.")}
+    };
+    r.readAsText(f); this.value="";
+  };
+
+  /* ===== QUIZ ===== */
+  var K_WEAK="flashcards:weak", K_STATS="flashcards:stats2", K_OLD="flashcards:stats";
+  var weak={}, stats={qcm:null,hard:null}, quiz=null, quizMode="qcm";
+  function ck(c){return c.w+"\u0001"+c.d}
+  function sh(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+  function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
+  /* définition sans sa première ligne (qui répète le terme) */
+  function qdef(c){
+    var L=String(c.d).split(/\r?\n/);
+    if(L.length>1){var r=L.slice(1).join("\n").trim();if(r)return r}
+    return String(c.d).trim();
+  }
+  function getSt(m){return stats[m]||{played:0,last:null,best:null}}
+  function loadQ(){
+    if(RO)return;
+    try{JSON.parse(localStorage.getItem(K_WEAK)||"[]").forEach(function(k){weak[k]=1})}catch(e){}
+    try{
+      var s=JSON.parse(localStorage.getItem(K_STATS)||"null");
+      if(s&&typeof s==="object"){stats.qcm=s.qcm||null;stats.hard=s.hard||null}
+      else{var o=JSON.parse(localStorage.getItem(K_OLD)||"null");if(o&&o.played)stats.qcm=o}
+    }catch(e){}
+  }
+  function saveQ(){
+    if(RO)return;
+    try{localStorage.setItem(K_WEAK,JSON.stringify(Object.keys(weak)));localStorage.setItem(K_STATS,JSON.stringify(stats))}catch(e){}
+  }
+  function qScreen(name){
+    $("qsetup").hidden=name!=="setup"; $("qplay").hidden=name!=="play"; $("qend").hidden=name!=="end";
+  }
+  function poolFor(sel){
+    return cards.filter(function(c){
+      if(sel==="__all")return true;
+      if(sel==="__none")return !c.c;
+      if(sel==="__weak")return !!weak[ck(c)];
+      return c.c===sel;
+    });
+  }
+  function renderQuizSetup(){
+    var sel=$("qsel"), cur=sel.value||"__all"; sel.innerHTML="";
+    function opt(v,label){var o=document.createElement("option");o.value=v;o.textContent=label;sel.appendChild(o)}
+    opt("__all","Tout ("+cards.length+")");
+    classes.forEach(function(n){opt(n,n+" ("+count(n)+")")});
+    var un=cards.filter(function(c){return !c.c}).length;
+    if(classes.length&&un)opt("__none","Sans classe ("+un+")");
+    var wk=poolFor("__weak").length;
+    if(wk)opt("__weak","🔁 Mes fautes ("+wk+")");
+    var exists=false;for(var i=0;i<sel.options.length;i++){if(sel.options[i].value===cur)exists=true}
+    sel.value=exists?cur:"__all";
+    Array.prototype.forEach.call($("qmodes").children,function(b){b.classList.toggle("on",b.dataset.m===quizMode)});
+    $("qmdesc").textContent=quizMode==="hard"
+      ?"Difficile : on te montre soit le mot, soit la définition, en alternance. Tu cherches la réponse de tête, tu l’affiches, puis tu dis si tu la savais."
+      :"Facile : choisis la bonne définition parmi 4 propositions.";
+    updateQuizInfo();
+    var s=getSt(quizMode), st=[];
+    if(s.played)st.push("Quiz joués : "+s.played);
+    if(s.last)st.push("Dernier score : "+s.last.s+"/"+s.last.t);
+    if(s.best)st.push("Meilleur : "+s.best.s+"/"+s.best.t);
+    $("qstats").textContent=st.length?"Ce niveau — "+st.join(" · "):"";
+  }
+  function updateQuizInfo(){
+    var n=poolFor($("qsel").value).length, q=Math.min(10,n), need=quizMode==="hard"?1:2;
+    $("qstart").disabled=n<need;
+    $("qinfo").textContent=n<need?"Il faut au moins "+need+" carte"+(need>1?"s":"")+" dans ce choix pour lancer un quiz."
+      :q+" question"+(q>1?"s":"")+" tirée"+(q>1?"s":"")+" au hasard parmi "+n+" carte"+(n>1?"s":"")+". Tes fautes te seront reposées à la fin.";
+  }
+  $("qsel").onchange=updateQuizInfo;
+  Array.prototype.forEach.call($("qmodes").children,function(b){
+    b.onclick=function(){quizMode=b.dataset.m;renderQuizSetup()};
+  });
+
+  function startQuiz(){
+    var need=quizMode==="hard"?1:2, pool=poolFor($("qsel").value); if(pool.length<need)return;
+    var picked=sh(pool).slice(0,Math.min(10,pool.length));
+    quiz={mode:quizMode,queue:picked.slice(),total:picked.length,score:0,asked:0,missed:[],retry:[],phase:"main",round:0,retryAsked:0,locked:false,cur:null,n:0,dir:"word"};
+    qScreen("play"); showQuestion();
+  }
+  function updateHead(){
+    var q=quiz;
+    if(q.phase==="main"){
+      $("qprog").textContent="Question "+Math.min(q.asked+(q.locked?0:1),q.total)+" / "+q.total;
+      $("qfill").style.width=(q.asked/q.total*100)+"%";
+      $("qbanner").hidden=true;
+    }else{
+      $("qprog").textContent="Rattrapage · "+q.queue.length+" restante"+(q.queue.length>1?"s":"");
+      $("qfill").style.width="100%";
+      $("qbanner").hidden=false;
+      $("qbanner").textContent="🔁 Tour de rattrapage "+q.round+" : les cartes que tu as ratées te sont reposées.";
+    }
+    $("qscore").textContent="Score : "+q.score+" / "+q.asked;
+  }
+  function showQuestion(){
+    var q=quiz, c=q.queue[0], hard=q.mode==="hard"; q.cur=c; q.locked=false;
+    $("qopts").hidden=hard; $("qhard").hidden=!hard;
+    $("qfeed").hidden=true; $("qnext").hidden=true;
+    var qc=$("qcard"), qw=$("qword");
+    if(hard){
+      q.dir=(q.n++%2===0)?"word":"def";
+      var isDef=q.dir==="def";
+      qc.classList.toggle("isdef",isDef); qw.classList.toggle("long",isDef);
+      $("qtag").textContent=isDef?"De quel mot s’agit-il ?":"Donne la définition de…";
+      qw.textContent=isDef?qdef(c):c.w;
+      $("qshow").hidden=false; $("qans").hidden=true;
+    }else{
+      qc.classList.remove("isdef"); qw.classList.remove("long");
+      $("qtag").textContent="Quelle est la définition de…";
+      qw.textContent=c.w;
+      var cd=qdef(c);
+      var others=cards.filter(function(x){return ck(x)!==ck(c)&&qdef(x)!==cd});
+      var dis=sh(others.filter(function(x){return x.c===c.c})).concat(sh(others.filter(function(x){return x.c!==c.c})));
+      var seen={}; seen[cd]=1; var picked=[];
+      for(var i=0;i<dis.length&&picked.length<3;i++){var dd=qdef(dis[i]);if(!seen[dd]){seen[dd]=1;picked.push(dis[i])}}
+      var box=$("qopts"); box.innerHTML="";
+      sh([c].concat(picked)).forEach(function(x,n){
+        var b=el("button","opt"); b.type="button"; b.dataset.ok=(x===c)?"1":"0";
+        b.appendChild(el("span","k",(n+1)+"")); b.appendChild(document.createTextNode(qdef(x)));
+        b.onclick=function(){answer(b,x===c)};
+        box.appendChild(b);
+      });
+    }
+    updateHead();
+  }
+  function record(ok){
+    var q=quiz, c=q.cur, k=ck(c);
+    if(q.phase==="main"){
+      q.asked++;
+      if(ok){q.score++;delete weak[k]}else{q.missed.push(c);q.retry.push(c);weak[k]=1}
+    }else{
+      q.retryAsked++;
+      if(!ok)q.retry.push(c);
+    }
+    saveQ();
+  }
+  function answer(btn,ok){
+    var q=quiz; if(q.locked)return; q.locked=true;
+    Array.prototype.forEach.call($("qopts").children,function(b){b.disabled=true;if(b.dataset.ok==="1")b.classList.add("good")});
+    if(!ok)btn.classList.add("bad");
+    record(ok);
+    var f=$("qfeed"); f.hidden=false; f.className="feed "+(ok?"okc":"koc");
+    f.textContent=ok?"✅ Bonne réponse !":"❌ Raté. La bonne réponse est surlignée, cette carte te sera reposée.";
+    updateHead();
+    var n=$("qnext"); n.hidden=false; n.textContent=(q.queue.length===1&&!q.retry.length)?"Voir mon score →":"Suivant →"; n.focus();
+  }
+  $("qshow").onclick=function(){
+    var q=quiz,c=q.cur,isDef=q.dir==="def";
+    $("qatag").textContent=isDef?"Le mot était":"La définition était";
+    var t=$("qatext"); t.textContent=isDef?c.w:qdef(c); t.className=isDef?"":"isdef";
+    $("qshow").hidden=true; $("qans").hidden=false;
+  };
+  function grade(ok){
+    var q=quiz; if(q.locked)return; q.locked=true;
+    record(ok); nextQ();
+  }
+  $("qok").onclick=function(){grade(true)};
+  $("qko").onclick=function(){grade(false)};
+  function nextQ(){
+    var q=quiz; q.queue.shift();
+    if(!q.queue.length){
+      if(q.retry.length){q.phase="retry";q.round++;q.queue=sh(q.retry);q.retry=[]}
+      else{finishQuiz();return}
+    }
+    showQuestion();
+  }
+  $("qnext").onclick=nextQ;
+  $("qstart").onclick=startQuiz;
+  $("qquit").onclick=function(){if(confirm("Abandonner ce quiz ?")){quiz=null;qScreen("setup");renderQuizSetup()}};
+
+  function finishQuiz(){
+    var q=quiz, pct=Math.round(q.score/q.total*100), m=q.mode;
+    var s=getSt(m); s.played=(s.played||0)+1; s.last={s:q.score,t:q.total};
+    if(!s.best||q.score/q.total>s.best.s/s.best.t)s.best={s:q.score,t:q.total};
+    stats[m]=s; saveQ();
+    var box=$("qend"); box.innerHTML="";
+    box.appendChild(el("p","note",m==="hard"?"Niveau difficile · sans choix":"Niveau facile · QCM"));
+    box.appendChild(el("div","big",q.score+" / "+q.total));
+    box.appendChild(el("p","verdict",pct+" % · "+(pct===100?"Parfait ! 🏆":pct>=80?"Très bien ! 🎉":pct>=50?"Pas mal, continue ! 💪":"Courage, on retente ! 📚")));
+    if(q.missed.length){
+      box.appendChild(el("p","note","Tu t’es trompé sur "+q.missed.length+" carte"+(q.missed.length>1?"s":"")+" au premier essai. Elles t’ont été reposées ("+q.retryAsked+" question"+(q.retryAsked>1?"s":"")+" de rattrapage) jusqu’à être réussies."));
+      box.appendChild(el("strong",null,"À revoir :"));
+      q.missed.forEach(function(c){
+        var d=el("div","miss"); d.appendChild(el("strong",null,c.w)); d.appendChild(el("small",null,qdef(c))); box.appendChild(d);
+      });
+    }else{
+      box.appendChild(el("p","note","Aucune faute, bravo !"));
+    }
+    var b=el("button","btn primary","Nouveau quiz"); b.type="button"; b.style.width="100%"; b.style.marginTop="14px";
+    b.onclick=function(){quiz=null;qScreen("setup");renderQuizSetup()};
+    box.appendChild(b);
+    qScreen("end");
+  }
+  load(); syncClasses(); save(); loadQ();
+  if(RO){
+    document.querySelectorAll(".panel").forEach(function(p){p.classList.toggle("on",p.id==="review")});
+    document.querySelectorAll(".tab").forEach(function(t){t.classList.toggle("on",t.dataset.tab==="review")});
+  }
+  qScreen("setup");
+  renderAll();
+})();
+</script>
+
+
+</body></html>
