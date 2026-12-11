@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="fr" data-readonly=""><head>
+<html lang="fr" data-readonly="">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#6c4cf1">
@@ -122,140 +123,40 @@ html[data-readonly] .tab[data-tab="create"],html[data-readonly] #create,html[dat
         <input id="cname" placeholder="Ex : Anglais, Histoire…" maxlength="30" autocomplete="off">
         <button class="btn primary" id="addClass" type="button">Créer</button>
       </div>
-      <div class="chips" id="chipsEdit"><span class="chip tagc"><span>les docs </span><span class="n">(20)</span><button class="x" type="button" aria-label="Supprimer la classe les docs">×</button></span><span class="chip tagc"><span>général </span><span class="n">(1)</span><button class="x" type="button" aria-label="Supprimer la classe général">×</button></span><span class="chip tagc"><span>Les Prix </span><span class="n">(12)</span><button class="x" type="button" aria-label="Supprimer la classe Les Prix">×</button></span><span class="chip tagc"><span>généraliter </span><span class="n">(4)</span><button class="x" type="button" aria-label="Supprimer la classe généraliter">×</button></span><span class="chip tagc"><span>Les Missions </span><span class="n">(6)</span><button class="x" type="button" aria-label="Supprimer la classe Les Missions">×</button></span><span class="chip tagc"><span>Lois et textes </span><span class="n">(8)</span><button class="x" type="button" aria-label="Supprimer la classe Lois et textes">×</button></span><span class="chip tagc"><span>chiffres </span><span class="n">(8)</span><button class="x" type="button" aria-label="Supprimer la classe chiffres">×</button></span><span class="chip tagc"><span>Qui-est-ce </span><span class="n">(4)</span><button class="x" type="button" aria-label="Supprimer la classe Qui-est-ce">×</button></span><span class="chip tagc"><span>Les phases </span><span class="n">(9)</span><button class="x" type="button" aria-label="Supprimer la classe Les phases">×</button></span><span class="chip tagc"><span>Couleur réseaux </span><span class="n">(8)</span><button class="x" type="button" aria-label="Supprimer la classe Couleur réseaux">×</button></span><span class="chip tagc"><span>Garantie </span><span class="n">(4)</span><button class="x" type="button" aria-label="Supprimer la classe Garantie">×</button></span><span class="chip tagc"><span>5 roles </span><span class="n">(2)</span><button class="x" type="button" aria-label="Supprimer la classe 5 roles">×</button></span></div>
+      <div class="chips" id="chipsEdit"></div>
       <p class="note">La classe « Tout » existe toujours : elle affiche toutes les cartes en révision.</p>
     </div>
     <div class="box">
       <label for="csel">Classe de la carte</label>
-      <select id="csel"><option value="">— Aucune classe —</option><option value="les docs">les docs</option><option value="général">général</option><option value="Les Prix">Les Prix</option><option value="généraliter">généraliter</option><option value="Les Missions">Les Missions</option><option value="Lois et textes">Lois et textes</option><option value="chiffres">chiffres</option><option value="Qui-est-ce">Qui-est-ce</option><option value="Les phases">Les phases</option><option value="Couleur réseaux">Couleur réseaux</option><option value="Garantie">Garantie</option><option value="5 roles">5 roles</option></select>
+      <select id="csel"></select>
       <label for="word">Mot</label>
       <input id="word" placeholder="Ex : Photosynthèse" autocomplete="off">
       <label for="def">Définition</label>
       <textarea id="def" placeholder="Ex : Processus par lequel les plantes transforment la lumière en énergie…"></textarea>
       <div class="row">
         <button class="btn primary" id="add">Ajouter la carte</button>
-        <button class="btn" id="cancel" hidden="">Annuler la modification</button>
+        <button class="btn" id="cancel" hidden>Annuler la modification</button>
       </div>
       <p class="note">Astuce : Ctrl + Entrée dans la définition pour ajouter rapidement.</p>
     </div>
     <div class="box">
-      <strong id="total">86 cartes</strong>
-      <div id="list"><div class="item"><div><span class="badge">les docs</span><strong style="display: block;">D.T.</strong><small>Demande de Travaux,
-- Déclaration : consulte le guichet unique puis on envoie la D.T. au exploitant
-- CERFA signé
-- Extrait de localisation de l'entreprise
--Délais : 9 jours (dématérialiser) / 15 jours (papier) + 15 jours (rdv in situ)
--Validité : 3 mois</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">les docs</span><strong style="display: block;">A.E.</strong><small>Acte d'engagement.
-formalise l'engagement du candidat à éxecuter les prestation décrite dans le marché présent dans la DCE signé en fin d'ACT pour notifier le marché.</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">les docs</span><strong style="display: block;">D.C.E.</strong><small>Dossier de Consultation de Entreprise :
-Rassemble toutes les pièces administrative technique et financières nécéssaires aux candidats pour publier leur offre et répondre à l'appel d'offre. 
-Phase de consultation : contient RC, AE, CCAP, CCTP, BPU, DQE, BPGF, plans PGCSPS, études G2...
-Base de mise en convenance.</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">les docs</span><strong style="display: block;">B.P.U.</strong><small>Bordereaux des Prix Unitaire.
-Fait partie du DCE
-document des prx</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">les docs</span><strong style="display: block;">C.C.T.P.</strong><small>Cahier des Charges Techniques Particulières
-Rédigé par les économistes de la construction (fait partie de la DCE)</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">les docs</span><strong style="display: block;">C.C.A.G.</strong><small>Cahier des Clauses Administratives Générales
-contrat formalisé d'intervention des entreprises de travaux.</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">les docs</span><strong style="display: block;">C.C.A.P</strong><small>Cahier des Clauses Administrative Particulières
-Complète le C.C.A.G. en précisent les modalités spécifiques propore au ____ concerné.
-fait partie de la DCE</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">les docs</span><strong style="display: block;">D.P.G.F.</strong><small>Décomposition du Prix Global et Forfaitaire
-Crée par les économiste de la construction</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">les docs</span><strong style="display: block;">D.Q.E</strong><small>Détail Quantitatif Estimatif 
-liste de manière précise et chiffré les prestation ou fournitures attendues avec leurs quantités estimées.
-Base de calcul pour l'évaluation financière des offres.
-Outil de comparaison des proposition.</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">les docs</span><strong style="display: block;">R.C.</strong><small>Le règlement de la Consultations 
-Définit les régle de la consultation:
-- modalité de présentation des offres
-- critére de séléction
-- condition de déroulement de la procédure
-Fait partie du D.C.E. utilisé avant remise des offre et pendant l'analyses (ACT)</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">général</span><strong style="display: block;">trois arcteurs qui se partagent les responsabilité concernant les réseaux</strong><small>.
-- l'exploitant de réseaux
-- MOA
--l'exploitant de travaux</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">les docs</span><strong style="display: block;">D.O.E.</strong><small>Dossier des Ouvrages Exécuter
-Remis à la reception pas les entreprise de travaux durant la phase AOR</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">Les Prix</span><strong style="display: block;">Prix ferme</strong><small>type de prix 
-prix qui ne varie pas dans le temps, ni inflation ni quoi que ce soit</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">Les Prix</span><strong style="display: block;">Prix actualisables</strong><small>type de prix
-prix qui peut être réviser a un moment donner, le nouveaux prix s'applique durant le reste du chantier.
-Pact = Pdepart*(BTm/BTo)</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">Les Prix</span><strong style="display: block;">Prix résisable</strong><small>Type de prix
-Prix réviser tout les mois, encadré par l'états
-Pn = Po*(0.15+0.85*(Btn/BTo))</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">généraliter</span><strong style="display: block;">Qui doit réaliser le marquage pictage</strong><small>Le MOA 
-avant démarrage du chantier et un PV signé avec l'entreprise et maintenu par l'exécutant pendant tout le chantier</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">généraliter</span><strong style="display: block;">3 volet complémentaire de la RC</strong><small>RC : exploitation / produits / professionnelle 
-- dommage sur tiers pendant les activité courante et annexe 
-- intervient après livraison ou aprés travaux =,pour les dommage causé par les produits..
-- couvre les dommage liés a la prestation elles même (fautes, erreur, omissions..)</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">généraliter</span><strong style="display: block;">Distance de sécuité des ligne haute tentions</strong><small>BT = 3m / HT = 5m</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">les docs</span><strong style="display: block;">A.I.P.R.</strong><small>Autorisation des intervention proche des réseaux
-valable 5 ans pour encadrant / constructeur et opérateur</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">les docs</span><strong style="display: block;">A.A.P.C.</strong><small>Avis d'Appel Publique à la Concurrence
-assure égalité des candidat a l'appel d'offre avant la remise de DCE</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">Les Missions</span><strong style="display: block;">G2AVP</strong><small>Tout doc avant projet</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">Les Missions</span><strong style="display: block;">G2PRO</strong><small>projet</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">Les Missions</span><strong style="display: block;">G2DCE/ACT</strong><small>Dossier consultation entreprise / assistance pour passation des contrats de travaux</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">généraliter</span><strong style="display: block;">E.P.I.C.</strong><small>Etablissement Publique Industrielle et Commercial</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">Les Missions</span><strong style="display: block;">G1ES</strong><small>Etude de site / esquisse</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">Les Missions</span><strong style="display: block;">G1PGC</strong><small>principes généraux de construction</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">Les Missions</span><strong style="display: block;">G1</strong><small>étude géotechnique préalables</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">Lois et textes</span><strong style="display: block;">Arrêtés des 22et 23 décembre 2010</strong><small>fonctionnement du guichet unique; obligations des exploitants et des prestataires d'aide</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">Lois et textes</span><strong style="display: block;">Les 4 axes du plan et les normes associer</strong><small>- compétences : AIPR et certif obligatoire en 2018 pour la détection sans fouille et géoréférencé
-- Recensement : fiabiliser le recensement des exploitant.
-- Secu en amont : le DCE doit contenir des info précises sur les réseaux 
-- Cartographie : plans de recolement en classes A dés 2012; plans géoréférencé des réseaux sensibles, zones urbaine 2020, zones rural 2026</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">Lois et textes</span><strong style="display: block;">n°95-704 du 12 juillet 1985-2018; "Loi MOP"</strong><small>Classifications des rôle entre la MOA et la MOE 
-qualité en définissant les roles fin en 2018 --&gt; mise dans le code de la commande publique</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">Lois et textes</span><strong style="display: block;">Arrêté du 22 décembre 2015</strong><small>- contrôle compétence AIPR</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">Lois et textes</span><strong style="display: block;">Arrêté interministériel de 2016</strong><small>- Prescription technique, guichet unique</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">Lois et textes</span><strong style="display: block;">loi Grenelle 2 (2010)</strong><small>vigueur 1 juillet 2012
-- 1/3de dommage entre 2007 et 2015 tout réseaux confondu 
-- 1/2 réseaux de gaz et matières dangereuse (2007-2015)
-- 30% pour un même réseaux depuis le 1 juillet 2012</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">Lois et textes</span><strong style="display: block;">Code de l'environnement</strong><small>Il existe</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">Lois et textes</span><strong style="display: block;">Arrêté du 15 février 2012 modifier</strong><small>- exécution des travaux à proximité des réseaux</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">chiffres</span><strong style="display: block;">km de réseaux</strong><small>10 Mkm</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">chiffres</span><strong style="display: block;">n de chantier par ans proche des réseaux</strong><small>4.5 M de chantier</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">chiffres</span><strong style="display: block;">dommage sur réseaux en 1 an</strong><small>100 000</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">chiffres</span><strong style="display: block;">dommage sur branchement de gaz</strong><small>6 200</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">chiffres</span><strong style="display: block;">pourcent réseaux enterrée</strong><small>40%</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">chiffres</span><strong style="display: block;">pourcent de réseaux aérien</strong><small>60%</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">chiffres</span><strong style="display: block;">pourcentage réseaux non sensible</strong><small>60%</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">chiffres</span><strong style="display: block;">pourcentage réseaux sensible</strong><small>40%</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">Qui-est-ce</span><strong style="display: block;">Le Maitre d'Œuvre</strong><small>- je suis chargé de concevoir le projet et d'assurer la suivi chantier.
-- je peut être un architecte, un BET ou un ingénieur conseil.
-- Mes missions sont encadrés par la loi MOP</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">Qui-est-ce</span><strong style="display: block;">Economiste de la construction</strong><small>- J'interviens à toutes les phases du projet pour garantir la maitrise des couts et la validité économique 
-- Je réalise les métrés, les estimations Budgétaire (ESQ, APS, APD, PRO) et je rédige les CCTP et le DPGF</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">Qui-est-ce</span><strong style="display: block;">Le coordinateur SPS (Sécurité Protection et Santé)</strong><small>- Mon rôle principale est d'assurer la prévention des risques liées à la coactivité sur les chantiers.
-- Je produis notamment le PGCSPS en conception et je tiens le RJC (registre journalier de coordination) en phase réalisation.
-- Je prépare aussi la DIUO pour les interventions futur sur les ouvrage</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">Qui-est-ce</span><strong style="display: block;">le Maitres d'Ouvrage</strong><small>- Je suis le commanditaire du projet celui pour qui les travaux sont réaliser
-- Je peux être morale ou physique de toute nature
-- Je définit, les besoin, fixe les objectif (couts, qualité, délais), choisis les prestataires et réceptionne les travaux</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">Les phases</span><strong style="display: block;">ESQ</strong><small>Esquisse
-vérifie la faisabilité de l'ouvrage
-- analyse programme MOA
-- Etudes des contrainte (voisinage, sol, ...)
-- établie plusieurs propositions implantation si besoin 
-- notice archi et technique 
-- estimatif des cout 
-- propositions de calendrier</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">Les phases</span><strong style="display: block;">APS</strong><small>Avant Projet Sommaire
-- plan de masse, façades (ech : 1/200). notice et description des choix architecturaux et technique.
-- estimations provisoire du cout des travaux 
-- calendrier prévisionnel 
-- coordinations des intervenants</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">Les phases</span><strong style="display: block;">APD</strong><small>Avant Projet Définitif
-tout est prés a être lancer</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">Les phases</span><strong style="display: block;">DCE</strong><small>Dossier de Consultation des Entreprise 
-- CCTP (cahier des clause technique particulaire)
-- BPU (bordereau des prix unitaires)
-- DQE (détail quantitatif estimatif)
-- RC (règlement de consultation)
-- AE (actes d'engagement)</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">Les phases</span><strong style="display: block;">ACT</strong><small>Assistance pour la passations des Contrat de Travaux</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">Les phases</span><strong style="display: block;">PRO</strong><small>phase projet</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">Les phases</span><strong style="display: block;">VISA</strong><small>Visa d'étude d'exécution 
-vérification de la conformité des document d'exécutions produits pour les entreprises 
-- organisations des circuit de validations 
-- Visa des plan et notes technique 
-- arbitrage en cas de divergence</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">Les phases</span><strong style="display: block;">D.E.T.</strong><small>Direction de Execution des Travaux 
-Suivre le control sur chantier
-- organisations des réunions de chantier 
-- Ordre de service 
-- controle de la conformité des travaux 
-- suivi financier (accompte, décompte)</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">Les phases</span><strong style="display: block;">Assitance aux Opérations de Reception</strong><small>accompagne la récéption et la levée des travaux.
-- organisations des opérations préalables à la reception 
-- suivi des levée des réserves
-- constitution du dossier des ouvrage executé (DOE)
-- Suivi pendant l'année de parfait achévement des travaux</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">Couleur réseaux</span><strong style="display: block;">Rose</strong><small>Multi-réseaux</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">Couleur réseaux</span><strong style="display: block;">Violet</strong><small>Chauffage sensible</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">Couleur réseaux</span><strong style="display: block;">Blanc</strong><small>Zones de travaux</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">Couleur réseaux</span><strong style="display: block;">Bleu</strong><small>Eau potable</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">Couleur réseaux</span><strong style="display: block;">Jaune</strong><small>Gaz et/ou hydro sensible</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">Couleur réseaux</span><strong style="display: block;">Marron</strong><small>Assainissement</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">Couleur réseaux</span><strong style="display: block;">Rouge</strong><small>électrique (&gt; 50V = sensible )</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">Couleur réseaux</span><strong style="display: block;">Orange</strong><small>Produit chimiques, sensible</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">Garantie</span><strong style="display: block;">Assurance dommage Ouvrage (DO)</strong><small>assurance de biens souscrite par le MOA avant début du chantier 
-sert à préfinancer rapidement les réparations des désordres décennaux sur sans attendre l'identifications d'un responsable.</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">Garantie</span><strong style="display: block;">Garantie de Parfaite Achèvement</strong><small>dure 1 ans, a compter de la réception due par l'entreprise pour tout désordres signalés durant cette année.</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">Garantie</span><strong style="display: block;">Garantie décennal</strong><small>dure 10 ans a compter de la réception, couvre l'atteinte a la solidité ou l'impropriété a destination (y compris les équipement industrielle)</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">Garantie</span><strong style="display: block;">Garantie Biennale de fonctionnement</strong><small>dure 2 ans (a commpter de la reception), couvre les élément dissosiable du gros oeuvre (volet radiateur, porte) protége des qu'il y a un simple défaut
-fonctionne sans exigence de gravité</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">Les Prix</span><strong style="display: block;">Pelle (0.5j et j)</strong><small>500€ et 800€</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">Les Prix</span><strong style="display: block;">ingénieur (j)</strong><small>750 € /j</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">Les Prix</span><strong style="display: block;">technitien</strong><small>500€ / J</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">Les Prix</span><strong style="display: block;">IG (J)</strong><small>500€/J</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">Les Prix</span><strong style="display: block;">labo (J)</strong><small>150€/J</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">Les Prix</span><strong style="display: block;">Sondeuse 50 Cv</strong><small>1500€/J</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">Les Prix</span><strong style="display: block;">Sondeuse 100Cv</strong><small>2000€/J</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">Les Prix</span><strong style="display: block;">CPT</strong><small>2500€/J</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">Les Prix</span><strong style="display: block;">I.C.</strong><small>1800€/J</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">5 roles</span><strong style="display: block;">5 roles du MOA</strong><small>- définitions des besoin du projet et définitons du projet en lui même
-- Financement et gestion de budget
-- selection et contractualisations avec les intervenant 
-- Responsabilité de la sécu et des obligation réglementaires
-- receptions des travaux et la prises de possessions</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">5 roles</span><strong style="display: block;">5 roles MOE</strong><small>- conception technique et archi du projet
-- établissement des piéces technique 
-- assitance pour la passations des travaux CACT
-- DET (Direction et le controle de l'Exécution des Travaux).
-- L'assisatance au opérations de receptions et de levée des réserves (AOR)</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">les docs</span><strong style="display: block;">D.I.C.T.</strong><small>Déclaration d'intention de commencement de travaux</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">les docs</span><strong style="display: block;">R.J.C.</strong><small>Registre Journalier de Coordinations 
-tenu par SPS</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">les docs</span><strong style="display: block;">P.G.C.S.P.S.</strong><small>Plans Général de Coordination de Sécurité et de Protection de la Santé
-fait par SPS (mie a jour et appliquer)</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">les docs</span><strong style="display: block;">C.I.S.S.C.T.</strong><small>Collège interentreprises de sécurité, de santé et des conditions de travail
-courage mdrr</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">les docs</span><strong style="display: block;">I.C.</strong><small>Investigation Complémentaire 
-présent dans la DT si travaux sup a 100m²</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">les docs</span><strong style="display: block;">A.T.U.</strong><small>Avis de Travaux Urgent,
-pour la sécurité, la continuité du service oublique ou la sauvegarder des personne et des biens</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div><div class="item"><div><span class="badge">les docs</span><strong style="display: block;">D.I.U.0.</strong><small>Dossier Intervention Ultérieur sur l'Ouvrage 
-(coordinateur SPS le constitue et remet a MOA)</small></div><div class="acts"><button class="link">Modifier</button><button class="link del">Supprimer</button></div></div></div>
+      <strong id="total">0 carte</strong>
+      <div id="list"></div>
     </div>
   </section>
 
   <section id="review" class="panel">
-    <div class="chips" id="chipsFilter"><button type="button" class="chip on">Tout <span class="n">(86)</span></button><button type="button" class="chip">les docs <span class="n">(20)</span></button><button type="button" class="chip">général <span class="n">(1)</span></button><button type="button" class="chip">Les Prix <span class="n">(12)</span></button><button type="button" class="chip">généraliter <span class="n">(4)</span></button><button type="button" class="chip">Les Missions <span class="n">(6)</span></button><button type="button" class="chip">Lois et textes <span class="n">(8)</span></button><button type="button" class="chip">chiffres <span class="n">(8)</span></button><button type="button" class="chip">Qui-est-ce <span class="n">(4)</span></button><button type="button" class="chip">Les phases <span class="n">(9)</span></button><button type="button" class="chip">Couleur réseaux <span class="n">(8)</span></button><button type="button" class="chip">Garantie <span class="n">(4)</span></button><button type="button" class="chip">5 roles <span class="n">(2)</span></button></div>
-    <div id="empty" class="empty" hidden="">Aucune carte pour l’instant. Crée-en d’abord dans l’onglet « Créer ».</div>
+    <div class="chips" id="chipsFilter" hidden></div>
+    <div id="empty" class="empty" hidden>Aucune carte pour l’instant. Crée-en d’abord dans l’onglet « Créer ».</div>
     <div id="player">
       <div class="scene"><div class="card" id="card" tabindex="0" aria-label="Carte, cliquer pour retourner">
-        <div class="face f"><span class="tag" id="ftag">Mot · les docs</span><div class="front" id="fw">C.C.A.G.</div></div>
-        <div class="face back"><span class="tag" id="btag">Définition</span><div id="fd">Cahier des Clauses Administratives Générales
-contrat formalisé d'intervention des entreprises de travaux.</div></div>
+        <div class="face f"><span class="tag" id="ftag">Mot</span><div class="front" id="fw"></div></div>
+        <div class="face back"><span class="tag" id="btag">Définition</span><div id="fd"></div></div>
       </div></div>
       <p class="hint">Clic : voir la définition · puis clic gauche = carte suivante, clic droit = retourner · flèches ← → pour naviguer</p>
       <div class="nav">
         <button class="btn" id="prev">← Précédente</button>
-        <span class="count" id="count">6 / 86</span>
+        <span class="count" id="count"></span>
         <button class="btn" id="next">Suivante →</button>
       </div>
       <div class="nav" style="margin-top:10px">
@@ -270,31 +171,41 @@ contrat formalisé d'intervention des entreprises de travaux.</div></div>
     <div id="qsetup" class="box">
       <label>Niveau</label>
       <div class="chips" id="qmodes" style="margin:0 0 6px"><button type="button" class="chip on" data-m="qcm">🟢 Facile · QCM</button><button type="button" class="chip" data-m="hard">🔴 Difficile · Sans choix</button></div>
-      <p class="note" id="qmdesc" style="margin:0 0 14px">Facile : choisis la bonne définition parmi 4 propositions.</p>
+      <p class="note" id="qmdesc" style="margin:0 0 14px"></p>
+      <label for="sersel">Série</label>
+      <select id="sersel"></select>
+      <div id="sercreate"><div class="inline"><input id="sername" placeholder="Nom d’une nouvelle série (ex : Chapitre 1)" maxlength="40" autocomplete="off"><button class="btn" id="sernew" type="button">＋ Créer</button></div><p class="note" style="margin:6px 0 12px">Une série garde en mémoire tes réponses, pour ne pas reposer les cartes déjà réussies. Elle utilise le sujet choisi ci-dessous.</p></div>
+      <div id="serbox" hidden>
+        <label>Cartes à poser</label>
+        <div class="chips" id="serwhat" style="margin:0 0 6px"><button type="button" class="chip on" data-w="new">Nouvelles + ratées</button><button type="button" class="chip" data-w="ko">Seulement les ratées</button><button type="button" class="chip" data-w="all">Toutes</button></div>
+        <p class="note" id="serinfo"></p>
+        <div class="row" style="margin:10px 0 14px"><button class="btn" id="serreset" type="button">↺ Réinitialiser la série</button><button class="link del" id="serdel" type="button">Supprimer la série</button></div>
+      </div>
       <label for="qsel">Sujet du quiz</label>
-      <select id="qsel"><option value="__all">Tout (86)</option><option value="les docs">les docs (20)</option><option value="général">général (1)</option><option value="Les Prix">Les Prix (12)</option><option value="généraliter">généraliter (4)</option><option value="Les Missions">Les Missions (6)</option><option value="Lois et textes">Lois et textes (8)</option><option value="chiffres">chiffres (8)</option><option value="Qui-est-ce">Qui-est-ce (4)</option><option value="Les phases">Les phases (9)</option><option value="Couleur réseaux">Couleur réseaux (8)</option><option value="Garantie">Garantie (4)</option><option value="5 roles">5 roles (2)</option><option value="__weak">🔁 Mes fautes (2)</option></select>
-      <p class="note" id="qinfo">10 questions tirées au hasard parmi 86 cartes. Tes fautes te seront reposées à la fin.</p>
-      <p class="note" id="qstats">Ce niveau — Quiz joués : 1 · Dernier score : 3/5 · Meilleur : 3/5</p>
+      <select id="qsel"></select>
+      <p class="note" id="qinfo"></p>
+      <p class="note" id="qstats"></p>
+      <div style="text-align:center"><button class="link del" id="qresetall" type="button">Réinitialiser mes fautes et mes scores</button></div>
       <button class="btn primary" id="qstart" type="button" style="width:100%;margin-top:10px">Commencer le quiz</button>
     </div>
-    <div id="qplay" hidden="">
+    <div id="qplay" hidden>
       <div class="qhead"><span id="qprog"></span><span id="qscore"></span></div>
       <div class="qbar"><i id="qfill"></i></div>
-      <div class="banner" id="qbanner" hidden=""></div>
+      <div class="banner" id="qbanner" hidden></div>
       <div class="qcard" id="qcard"><div class="qtag" id="qtag">Quelle est la définition de…</div><div id="qword"></div></div>
       <div id="qopts"></div>
-      <div id="qhard" hidden="">
+      <div id="qhard" hidden>
         <button class="btn primary" id="qshow" type="button" style="width:100%;margin-bottom:12px">Voir la réponse</button>
-        <div id="qans" hidden="">
+        <div id="qans" hidden>
           <div class="ans"><div class="atag" id="qatag"></div><div id="qatext"></div></div>
           <div class="row2"><button class="btn" id="qko" type="button">❌ Je ne savais pas</button><button class="btn primary" id="qok" type="button">✅ Je savais</button></div>
         </div>
       </div>
-      <div class="feed" id="qfeed" hidden=""></div>
-      <button class="btn primary" id="qnext" type="button" style="width:100%" hidden="">Suivant →</button>
+      <div class="feed" id="qfeed" hidden></div>
+      <button class="btn primary" id="qnext" type="button" style="width:100%" hidden>Suivant →</button>
       <div style="text-align:center;margin-top:8px"><button class="link" id="qquit" type="button">Abandonner</button></div>
     </div>
-    <div id="qend" class="box" hidden=""></div>
+    <div id="qend" class="box" hidden></div>
   </section>
 
   <div class="box tools">
@@ -303,7 +214,7 @@ contrat formalisé d'intervention des entreprises de travaux.</div></div>
       <button class="btn primary" id="exSite">Exporter le site (.html)</button>
       <button class="btn" id="exJson">Exporter les cartes (.json)</button>
       <button class="btn" id="imp">Importer des cartes (.json)</button>
-      <input type="file" id="file" accept=".json,application/json" hidden="">
+      <input type="file" id="file" accept=".json,application/json" hidden>
     </div>
     <p class="note">« Exporter le site » télécharge une copie <strong>en lecture seule</strong> : elle contient tes cartes, mais on ne peut que les réviser (pas de création, modification ni suppression). Les classes sont conservées pour filtrer la révision. Garde cette page-ci pour continuer à modifier.</p>
   </div>
@@ -525,6 +436,33 @@ contrat formalisé d'intervention des entreprises de travaux.</div></div>
   /* ===== QUIZ ===== */
   var K_WEAK="flashcards:weak", K_STATS="flashcards:stats2", K_OLD="flashcards:stats";
   var weak={}, stats={qcm:null,hard:null}, quiz=null, quizMode="qcm";
+  /* ----- séries : réponses gardées en mémoire ----- */
+  var K_SER="flashcards:series", serState={list:[],cur:null,what:"new"};
+  function loadSer(){
+    try{
+      var o=JSON.parse(localStorage.getItem(K_SER)||"null");
+      if(o&&Array.isArray(o.list)){
+        serState.list=o.list.filter(function(s){return s&&s.id&&s.name&&typeof s.sel==="string"&&s.done&&typeof s.done==="object"});
+        serState.cur=serState.list.some(function(s){return s.id===o.cur})?o.cur:null;
+        if(/^(new|ko|all)$/.test(o.what))serState.what=o.what;
+      }
+    }catch(e){}
+  }
+  function saveSer(){try{localStorage.setItem(K_SER,JSON.stringify(serState))}catch(e){}}
+  function serOf(id){for(var i=0;i<serState.list.length;i++)if(serState.list[i].id===id)return serState.list[i];return null}
+  function getSer(){return serState.cur?serOf(serState.cur):null}
+  function subjLabel(v){return v==="__all"?"Tout":v==="__none"?"Sans classe":v}
+  function serCounts(s){
+    var b=poolFor(s.sel), ok=0, ko=0;
+    b.forEach(function(c){var v=s.done[ck(c)];if(v===1)ok++;else if(v===0)ko++});
+    return {total:b.length,ok:ok,ko:ko,nw:b.length-ok-ko};
+  }
+  function activePool(){
+    var s=getSer(); if(!s)return poolFor($("qsel").value);
+    var w=serState.what;
+    return poolFor(s.sel).filter(function(c){var v=s.done[ck(c)];return w==="all"||(w==="ko"?v===0:v!==1)});
+  }
+  function needFor(){return quizMode==="hard"?1:(getSer()?1:2)}
   function ck(c){return c.w+"\u0001"+c.d}
   function sh(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
   function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
@@ -574,6 +512,7 @@ contrat formalisé d'intervention des entreprises de travaux.</div></div>
     $("qmdesc").textContent=quizMode==="hard"
       ?"Difficile : on te montre soit le mot, soit la définition, en alternance. Tu cherches la réponse de tête, tu l’affiches, puis tu dis si tu la savais."
       :"Facile : choisis la bonne définition parmi 4 propositions.";
+    renderSeriesUI();
     updateQuizInfo();
     var s=getSt(quizMode), st=[];
     if(s.played)st.push("Quiz joués : "+s.played);
@@ -581,21 +520,70 @@ contrat formalisé d'intervention des entreprises de travaux.</div></div>
     if(s.best)st.push("Meilleur : "+s.best.s+"/"+s.best.t);
     $("qstats").textContent=st.length?"Ce niveau — "+st.join(" · "):"";
   }
+  function renderSeriesUI(){
+    var sel=$("sersel"); sel.innerHTML="";
+    var o0=document.createElement("option"); o0.value=""; o0.textContent="Quiz libre (sans mémoire)"; sel.appendChild(o0);
+    serState.list.forEach(function(s){
+      var c=serCounts(s), o=document.createElement("option"); o.value=s.id; o.textContent=s.name+" · "+c.ok+"/"+c.total+" réussies"; sel.appendChild(o);
+    });
+    var s=getSer(); sel.value=s?s.id:"";
+    $("sercreate").hidden=!!s; $("serbox").hidden=!s;
+    var qs=$("qsel");
+    if(s){
+      var has=false; for(var i=0;i<qs.options.length;i++){if(qs.options[i].value===s.sel)has=true}
+      if(!has){var x=document.createElement("option");x.value=s.sel;x.textContent=subjLabel(s.sel);qs.appendChild(x)}
+      qs.value=s.sel; qs.disabled=true;
+      var c=serCounts(s);
+      $("serinfo").textContent="Sujet : "+subjLabel(s.sel)+" · ✅ "+c.ok+" réussies · ❌ "+c.ko+" ratées · 🆕 "+c.nw+" jamais posées";
+    }else{qs.disabled=false}
+    Array.prototype.forEach.call($("serwhat").children,function(b){b.classList.toggle("on",b.dataset.w===serState.what)});
+  }
   function updateQuizInfo(){
-    var n=poolFor($("qsel").value).length, q=Math.min(10,n), need=quizMode==="hard"?1:2;
-    $("qstart").disabled=n<need;
-    $("qinfo").textContent=n<need?"Il faut au moins "+need+" carte"+(need>1?"s":"")+" dans ce choix pour lancer un quiz."
-      :q+" question"+(q>1?"s":"")+" tirée"+(q>1?"s":"")+" au hasard parmi "+n+" carte"+(n>1?"s":"")+". Tes fautes te seront reposées à la fin.";
+    var s=getSer(), n=activePool().length, q=Math.min(10,n), need=needFor();
+    var bad=n<need||(quizMode==="qcm"&&cards.length<2), msg;
+    $("qstart").disabled=bad;
+    if(!bad)msg=q+" question"+(q>1?"s":"")+" tirée"+(q>1?"s":"")+" au hasard parmi "+n+" carte"+(n>1?"s":"")+(s?" à poser":"")+". Tes fautes te seront reposées à la fin.";
+    else if(s&&n===0&&serCounts(s).total>0)msg=serState.what==="ko"?"Aucune carte ratée dans cette série. Choisis « Toutes » ou « Nouvelles + ratées »."
+      :serState.what==="new"?"🎉 Toutes les cartes de cette série sont réussies ! Réinitialise la série pour recommencer, ou choisis « Toutes ».":"Il n’y a aucune carte dans ce sujet.";
+    else if(quizMode==="qcm"&&cards.length<2)msg="Il faut au moins 2 cartes pour le QCM.";
+    else msg="Il faut au moins "+need+" carte"+(need>1?"s":"")+" dans ce choix pour lancer un quiz.";
+    $("qinfo").textContent=msg;
   }
   $("qsel").onchange=updateQuizInfo;
+  function createSer(){
+    var name=$("sername").value.trim(), sub=$("qsel").value;
+    if(!name){$("sername").focus();return}
+    if(sub==="__weak"){alert("Choisis un sujet précis (pas « Mes fautes ») pour créer une série.");return}
+    if(serState.list.some(function(s){return s.name.toLowerCase()===name.toLowerCase()})){alert("Une série porte déjà ce nom.");return}
+    var s={id:uid(),name:name,sel:sub,done:{}};
+    serState.list.push(s); serState.cur=s.id; $("sername").value=""; saveSer(); renderQuizSetup();
+  }
+  $("sernew").onclick=createSer;
+  $("sername").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();createSer()}});
+  $("sersel").onchange=function(){serState.cur=this.value||null;saveSer();renderQuizSetup()};
+  Array.prototype.forEach.call($("serwhat").children,function(b){b.onclick=function(){serState.what=b.dataset.w;saveSer();renderQuizSetup()}});
+  $("serreset").onclick=function(){
+    var s=getSer(); if(!s)return;
+    if(!confirm("Réinitialiser la série « "+s.name+" » ? Toutes ses réponses mémorisées seront effacées."))return;
+    s.done={}; saveSer(); renderQuizSetup();
+  };
+  $("serdel").onclick=function(){
+    var s=getSer(); if(!s)return;
+    if(!confirm("Supprimer la série « "+s.name+" » ? Ses réponses mémorisées seront perdues (les cartes restent)."))return;
+    serState.list=serState.list.filter(function(x){return x.id!==s.id}); serState.cur=null; saveSer(); renderQuizSetup();
+  };
+  $("qresetall").onclick=function(){
+    if(!confirm("Réinitialiser « Mes fautes » et tes statistiques de quiz ?"))return;
+    weak={}; stats={qcm:null,hard:null}; saveQ(); renderQuizSetup();
+  };
   Array.prototype.forEach.call($("qmodes").children,function(b){
     b.onclick=function(){quizMode=b.dataset.m;renderQuizSetup()};
   });
 
   function startQuiz(){
-    var need=quizMode==="hard"?1:2, pool=poolFor($("qsel").value); if(pool.length<need)return;
+    var need=needFor(), pool=activePool(); if(pool.length<need||(quizMode==="qcm"&&cards.length<2))return;
     var picked=sh(pool).slice(0,Math.min(10,pool.length));
-    quiz={mode:quizMode,queue:picked.slice(),total:picked.length,score:0,asked:0,missed:[],retry:[],phase:"main",round:0,retryAsked:0,locked:false,cur:null,n:0,dir:"word"};
+    quiz={mode:quizMode,queue:picked.slice(),total:picked.length,score:0,asked:0,missed:[],retry:[],phase:"main",round:0,retryAsked:0,locked:false,cur:null,n:0,dir:"word",ser:serState.cur};
     qScreen("play"); showQuestion();
   }
   function updateHead(){
@@ -647,6 +635,7 @@ contrat formalisé d'intervention des entreprises de travaux.</div></div>
     var q=quiz, c=q.cur, k=ck(c);
     if(q.phase==="main"){
       q.asked++;
+      if(q.ser){var sr0=serOf(q.ser);if(sr0){sr0.done[k]=ok?1:0;saveSer()}}
       if(ok){q.score++;delete weak[k]}else{q.missed.push(c);q.retry.push(c);weak[k]=1}
     }else{
       q.retryAsked++;
@@ -697,6 +686,8 @@ contrat formalisé d'intervention des entreprises de travaux.</div></div>
     box.appendChild(el("p","note",m==="hard"?"Niveau difficile · sans choix":"Niveau facile · QCM"));
     box.appendChild(el("div","big",q.score+" / "+q.total));
     box.appendChild(el("p","verdict",pct+" % · "+(pct===100?"Parfait ! 🏆":pct>=80?"Très bien ! 🎉":pct>=50?"Pas mal, continue ! 💪":"Courage, on retente ! 📚")));
+    var sr=q.ser&&serOf(q.ser);
+    if(sr){var cn=serCounts(sr);box.appendChild(el("p","note","Série « "+sr.name+" » : "+cn.ok+" / "+cn.total+" cartes réussies au total."))}
     if(q.missed.length){
       box.appendChild(el("p","note","Tu t’es trompé sur "+q.missed.length+" carte"+(q.missed.length>1?"s":"")+" au premier essai. Elles t’ont été reposées ("+q.retryAsked+" question"+(q.retryAsked>1?"s":"")+" de rattrapage) jusqu’à être réussies."));
       box.appendChild(el("strong",null,"À revoir :"));
@@ -711,7 +702,7 @@ contrat formalisé d'intervention des entreprises de travaux.</div></div>
     box.appendChild(b);
     qScreen("end");
   }
-  load(); syncClasses(); save(); loadQ();
+  load(); syncClasses(); save(); loadQ(); loadSer();
   if(RO){
     document.querySelectorAll(".panel").forEach(function(p){p.classList.toggle("on",p.id==="review")});
     document.querySelectorAll(".tab").forEach(function(t){t.classList.toggle("on",t.dataset.tab==="review")});
@@ -720,6 +711,5 @@ contrat formalisé d'intervention des entreprises de travaux.</div></div>
   renderAll();
 })();
 </script>
-
-
-</body></html>
+</body>
+</html>
